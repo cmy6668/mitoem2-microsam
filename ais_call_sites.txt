@@ -1,0 +1,500 @@
+official_mitoem2/mitoem2/configs/config.py:61:    use_embeddings: bool = False
+official_mitoem2/mitoem2/configs/config.py:62:    label_path: Optional[str] = None
+official_mitoem2/mitoem2/configs/microsam/inference_default.yaml:24:  use_embeddings: false
+official_mitoem2/mitoem2/configs/microsam/inference_default.yaml:25:  label_path: null  # Optional: path to label mask for filtering
+official_mitoem2/mitoem2/configs/microsam/train_default.yaml:31:  use_embeddings: false
+official_mitoem2/mitoem2/configs/mitonet/MitoNet_v1.yaml:4:labels:
+official_mitoem2/mitoem2/configs/mitonet/MitoNet_v1.yaml:38:    label_divisor: 1000
+official_mitoem2/mitoem2/configs/mitonet/MitoNet_v1.yaml:44:    void_label: 0
+official_mitoem2/mitoem2/data/converters/format_converter.py:4:Provides utilities for converting between different image and label formats.
+official_mitoem2/mitoem2/data/converters/format_converter.py:61:def convert_label_format(
+official_mitoem2/mitoem2/data/converters/format_converter.py:68:    Convert label between different formats.
+official_mitoem2/mitoem2/data/converters/format_converter.py:71:        input_path: Path to input label.
+official_mitoem2/mitoem2/data/converters/format_converter.py:72:        output_path: Path to output label.
+official_mitoem2/mitoem2/data/converters/format_converter.py:81:        label_sitk = sitk.ReadImage(str(input_path))
+official_mitoem2/mitoem2/data/converters/format_converter.py:82:        label = sitk.GetArrayFromImage(label_sitk)
+official_mitoem2/mitoem2/data/converters/format_converter.py:84:        label = tiff.imread(str(input_path))
+official_mitoem2/mitoem2/data/converters/format_converter.py:87:    label = label.astype(dtype)
+official_mitoem2/mitoem2/data/converters/format_converter.py:93:        tiff.imwrite(str(output_path), label, compression="zlib")
+official_mitoem2/mitoem2/data/converters/format_converter.py:95:        label_sitk = sitk.GetImageFromArray(label)
+official_mitoem2/mitoem2/data/converters/format_converter.py:96:        sitk.WriteImage(label_sitk, str(output_path))
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:59:    labels_tr_path = nnunet_dataset_path / "instancesTr"
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:62:        labels_tr_path = nnunet_dataset_path / "labelsTr"
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:65:    train_labels = sorted(glob(str(labels_tr_path / "*.nii.gz")))
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:67:    logger.info(f"Found {len(train_images)} training images and {len(train_labels)} training labels")
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:71:        train_labels,
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:83:        instances_ts_path = nnunet_dataset_path / "labelsTs"
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:87:        test_labels = sorted(glob(str(instances_ts_path / "*.nii.gz")))
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:89:        logger.info(f"Found {len(test_images)} test images and {len(test_labels)} test labels")
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:93:            test_labels,
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:104:    label_files: list,
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:121:        # Find corresponding label file
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:122:        label_path = None
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:123:        for lbl_path in label_files:
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:125:                label_path = Path(lbl_path)
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:128:        if label_path is None:
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:129:            logger.warning(f"No label found for {base_name}, skipping...")
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:137:            label_sitk = sitk.ReadImage(str(label_path))
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:138:            label_3d = sitk.GetArrayFromImage(label_sitk)
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:144:        if img_3d.shape != label_3d.shape:
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:147:                f"img {img_3d.shape} vs label {label_3d.shape}, skipping..."
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:165:            label_slice = label_3d[z]
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:169:                if np.sum(label_slice > 0) < min_foreground_pixels:
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:188:            # Save label slice (ensure uint16 or uint32)
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:189:            label_slice = label_slice.astype(np.uint32)
+official_mitoem2/mitoem2/data/converters/nnunet_converter.py:190:            tiff.imwrite(str(masks_dir / slice_name), label_slice, compression="zlib")
+official_mitoem2/mitoem2/data/dataloader.py:129:        use_instances: Whether to use instances instead of labels.
+official_mitoem2/mitoem2/data/dataset.py:64:            Dictionary containing image and label tensors.
+official_mitoem2/mitoem2/data/dataset.py:223:            labelsTr/ (or instancesTr/)
+official_mitoem2/mitoem2/data/dataset.py:227:            labelsTs/ (or instancesTs/)
+official_mitoem2/mitoem2/data/dataset.py:245:            use_instances: Whether to use instancesTr/instancesTs instead of labelsTr/labelsTs.
+official_mitoem2/mitoem2/data/dataset.py:255:                labels_dir = self.data_root / "instancesTr"
+official_mitoem2/mitoem2/data/dataset.py:257:                labels_dir = self.data_root / "labelsTr"
+official_mitoem2/mitoem2/data/dataset.py:261:                labels_dir = self.data_root / "instancesTs"
+official_mitoem2/mitoem2/data/dataset.py:263:                labels_dir = self.data_root / "labelsTs"
+official_mitoem2/mitoem2/data/dataset.py:265:        if not images_dir.exists() or not labels_dir.exists():
+official_mitoem2/mitoem2/data/dataset.py:271:            # Find corresponding label file
+official_mitoem2/mitoem2/data/dataset.py:273:            label_file = labels_dir / f"{base_name}.nii.gz"
+official_mitoem2/mitoem2/data/dataset.py:275:            if label_file.exists():
+official_mitoem2/mitoem2/data/dataset.py:278:                    "mask": label_file,
+official_mitoem2/mitoem2/empanada/_version.py:1:# file generated by setuptools-scm
+official_mitoem2/mitoem2/empanada/array_utils.py:81:    # do pairwise box iou if no boxes2
+official_mitoem2/mitoem2/empanada/array_utils.py:127:def box_iou(boxes1, boxes2=None, return_intersection=False):
+official_mitoem2/mitoem2/empanada/array_utils.py:128:    # do pairwise box iou if no boxes2
+official_mitoem2/mitoem2/empanada/array_utils.py:138:    iou = intersect / union
+official_mitoem2/mitoem2/empanada/array_utils.py:140:        return iou, intersect
+official_mitoem2/mitoem2/empanada/array_utils.py:142:        return iou
+official_mitoem2/mitoem2/empanada/array_utils.py:145:def _box_iou(boxes1, boxes2):
+official_mitoem2/mitoem2/empanada/array_utils.py:150:    ious = []
+official_mitoem2/mitoem2/empanada/array_utils.py:169:                ious.append(intersect / (area1 + area2 - intersect))
+official_mitoem2/mitoem2/empanada/array_utils.py:172:    return rows, cols, ious, intersects
+official_mitoem2/mitoem2/empanada/array_utils.py:174:def box_iou(boxes1, boxes2=None, return_intersection=False):
+official_mitoem2/mitoem2/empanada/array_utils.py:183:            If None, then pairwise IoUs are calculated between
+official_mitoem2/mitoem2/empanada/array_utils.py:189:        ious: Sparse CSR matirx of (n, m) defining pairwise IoUs between boxes.
+official_mitoem2/mitoem2/empanada/array_utils.py:195:    # do pairwise box iou if no boxes2
+official_mitoem2/mitoem2/empanada/array_utils.py:200:    rows, cols, ious, intersects = _box_iou(boxes1, boxes2)
+official_mitoem2/mitoem2/empanada/array_utils.py:202:    iou_csr = csr_matrix((ious, (rows, cols)), shape=shape)
+official_mitoem2/mitoem2/empanada/array_utils.py:205:        return iou_csr, intersect_csr
+official_mitoem2/mitoem2/empanada/array_utils.py:207:        return iou_csr
+official_mitoem2/mitoem2/empanada/array_utils.py:285:def crop_and_binarize(mask, box, label):
+official_mitoem2/mitoem2/empanada/array_utils.py:287:    where it's equal to the given label value.
+official_mitoem2/mitoem2/empanada/array_utils.py:292:        label: Label value to binarize within cropped mask.
+official_mitoem2/mitoem2/empanada/array_utils.py:301:    return mask[slices] == label
+official_mitoem2/mitoem2/empanada/array_utils.py:303:def mask_iou(mask1, mask2, return_intersection=False):
+official_mitoem2/mitoem2/empanada/array_utils.py:304:    r"""Calculates IoU score between two binary masks.
+official_mitoem2/mitoem2/empanada/array_utils.py:312:        iou_score: Float IoU score.
+official_mitoem2/mitoem2/empanada/array_utils.py:317:    iou = intersection / union
+official_mitoem2/mitoem2/empanada/array_utils.py:320:        return iou, intersection
+official_mitoem2/mitoem2/empanada/array_utils.py:322:        return iou
+official_mitoem2/mitoem2/empanada/array_utils.py:405:def rle_iou(starts_a, runs_a, starts_b, runs_b, return_intersection=False):
+official_mitoem2/mitoem2/empanada/array_utils.py:406:    r"""Calculates the IoU between two run length encodings.
+official_mitoem2/mitoem2/empanada/array_utils.py:418:        iou: Float, the intersection-over-union score.
+official_mitoem2/mitoem2/empanada/consensus.py:8:MIN_IOU = 1e-2
+official_mitoem2/mitoem2/empanada/consensus.py:10:def average_edge_between_clusters(G, cluster1, cluster2, key='iou'):
+official_mitoem2/mitoem2/empanada/consensus.py:35:def create_graph_of_clusters(G, cluster_iou_thr):
+official_mitoem2/mitoem2/empanada/consensus.py:37:    of nodes that have IoU greater than cluster_iou_thr.
+official_mitoem2/mitoem2/empanada/consensus.py:41:        cluster_iou_thr: Minimum IoU score between nodes for them
+official_mitoem2/mitoem2/empanada/consensus.py:50:    # create new graph with low iou edges dropped
+official_mitoem2/mitoem2/empanada/consensus.py:53:        if d['iou'] <= cluster_iou_thr:
+official_mitoem2/mitoem2/empanada/consensus.py:58:    for i,cluster in enumerate(nx.connected_components(H)):
+official_mitoem2/mitoem2/empanada/consensus.py:68:        iou_weight = average_edge_between_clusters(G, cluster1, cluster2, 'iou')
+official_mitoem2/mitoem2/empanada/consensus.py:71:        if iou_weight > MIN_IOU or overlap_weight > MIN_OVERLAP:
+official_mitoem2/mitoem2/empanada/consensus.py:72:            cluster_graph.add_edge(node1, node2, iou=iou_weight, overlap=overlap_weight)
+official_mitoem2/mitoem2/empanada/consensus.py:137:                        edge_iou = H[neighbor][sn]['iou']
+official_mitoem2/mitoem2/empanada/consensus.py:138:                        H.add_edge(most_connected, neighbor, iou=edge_iou)
+official_mitoem2/mitoem2/empanada/consensus.py:181:        pair_iou, inter_area = rle_iou(
+official_mitoem2/mitoem2/empanada/consensus.py:187:        if pair_iou > MIN_IOU or inter_area > MIN_OVERLAP:
+official_mitoem2/mitoem2/empanada/consensus.py:191:    for comp in nx.connected_components(merge_graph):
+official_mitoem2/mitoem2/empanada/consensus.py:216:    box_ious = box_iou(boxes)
+official_mitoem2/mitoem2/empanada/consensus.py:219:    box_matches = np.array(box_ious.nonzero()).T
+official_mitoem2/mitoem2/empanada/consensus.py:233:def object_iou_graph(
+official_mitoem2/mitoem2/empanada/consensus.py:235:    object_labels, 
+official_mitoem2/mitoem2/empanada/consensus.py:247:        objects_labels: Array of size (n,) that records the label of each object.
+official_mitoem2/mitoem2/empanada/consensus.py:268:    for node_id in range(len(object_labels)):
+official_mitoem2/mitoem2/empanada/consensus.py:275:    # iou as weighted edges
+official_mitoem2/mitoem2/empanada/consensus.py:277:        pair_iou, inter_area = rle_iou(
+official_mitoem2/mitoem2/empanada/consensus.py:284:        if pair_iou > 0:
+official_mitoem2/mitoem2/empanada/consensus.py:285:            graph.add_edge(r1, r2, iou=pair_iou, overlap=inter_area)
+official_mitoem2/mitoem2/empanada/consensus.py:317:        assert len(tr.instances.keys()) <= 1, 'Semantic classes only have 1 label!'
+official_mitoem2/mitoem2/empanada/consensus.py:351:    cluster_iou_thr=0.75,
+official_mitoem2/mitoem2/empanada/consensus.py:364:        cluster_iou_thr: Float. IoU threshold for merging groups of instances.
+official_mitoem2/mitoem2/empanada/consensus.py:390:        cluster_iou_thr = 0
+official_mitoem2/mitoem2/empanada/consensus.py:393:    # into arrays for labels, bounding boxes
+official_mitoem2/mitoem2/empanada/consensus.py:396:    object_labels = []
+official_mitoem2/mitoem2/empanada/consensus.py:403:            object_labels.append(int(instance_id))
+official_mitoem2/mitoem2/empanada/consensus.py:410:    object_labels = np.array(object_labels)
+official_mitoem2/mitoem2/empanada/consensus.py:420:    graph = object_iou_graph(
+official_mitoem2/mitoem2/empanada/consensus.py:421:        tracker_indices, object_labels, object_boxes, 
+official_mitoem2/mitoem2/empanada/consensus.py:427:    for comp in nx.connected_components(graph):
+official_mitoem2/mitoem2/empanada/consensus.py:431:        cluster_graph = create_graph_of_clusters(graph.subgraph(comp), cluster_iou_thr)
+official_mitoem2/mitoem2/empanada/consensus.py:484:    # into arrays for labels, bounding boxes
+official_mitoem2/mitoem2/empanada/consensus.py:486:    label_id = None
+official_mitoem2/mitoem2/empanada/consensus.py:492:            if label_id is None:
+official_mitoem2/mitoem2/empanada/consensus.py:493:                label_id = instance_id
+official_mitoem2/mitoem2/empanada/consensus.py:524:    return {label_id: seg_attrs}
+official_mitoem2/mitoem2/empanada/consensus.py:545:    # into arrays for labels, bounding boxes
+official_mitoem2/mitoem2/empanada/consensus.py:548:    object_labels = []
+official_mitoem2/mitoem2/empanada/consensus.py:555:            object_labels.append(int(instance_id))
+official_mitoem2/mitoem2/empanada/consensus.py:562:    object_labels = np.array(object_labels)
+official_mitoem2/mitoem2/empanada/consensus.py:572:    graph = object_iou_graph(
+official_mitoem2/mitoem2/empanada/consensus.py:573:        tile_indices, object_labels, object_boxes, 
+official_mitoem2/mitoem2/empanada/consensus.py:580:    instance_id = int(np.min(object_labels))
+official_mitoem2/mitoem2/empanada/consensus.py:582:    for cluster in nx.connected_components(graph):
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:34:        labels,
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:36:        label_divisor,
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:45:        assert len(labels) > 1, \
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:46:        "Must be more than 1 label class! Use SingleClassInstanceDataset instead."
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:48:        assert all([l > 0 for l in labels]), \
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:49:        "Labels must be positive non-zero integers!"
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:51:        self.labels = labels
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:53:        self.label_divisor = label_divisor
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:82:        for class_id in self.labels:
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:83:            min_id = class_id * self.label_divisor
+official_mitoem2/mitoem2/empanada/data/panoptic_dataset.py:84:            max_id = min_id + self.label_divisor
+official_mitoem2/mitoem2/empanada/data/utils/target_creation.py:41:    # loop over the instance labels and store
+official_mitoem2/mitoem2/empanada/data/utils/target_creation.py:45:        sub_label = r.label
+official_mitoem2/mitoem2/empanada/data/utils/target_creation.py:48:        centers[0, sl2d == sub_label] = y
+official_mitoem2/mitoem2/empanada/data/utils/target_creation.py:49:        centers[1, sl2d == sub_label] = x
+official_mitoem2/mitoem2/empanada/data/utils/target_creation.py:86:    r"""Generate instance contour map from segmentation masks.
+official_mitoem2/mitoem2/empanada/data/utils/target_creation.py:91:        do_bg (bool, optional): generate contour between instances and background. Defaults: True
+official_mitoem2/mitoem2/empanada/evaluation/__init__.py:3:from mitoem2.empanada.evaluation.semantic_metrics import iou
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:49:        labels = []
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:53:            labels.append(int(k))
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:57:        return np.array(labels), np.array(boxes), encodings
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:70:        gt_labels, gt_boxes, gt_encodings = self._unpack_instance_dict(gt_json['instances'])
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:71:        pred_labels, pred_boxes, pred_encodings = self._unpack_instance_dict(pred_json['instances'])
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:88:            matched_labels, all_labels, matched_ious = \
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:91:            gt_labels, gt_matched = all_labels[0], matched_labels[0]
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:92:            pred_labels, pred_matched = all_labels[1], matched_labels[1]
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:95:            gt_unmatched = np.setdiff1d(gt_labels, gt_matched)
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:96:            pred_unmatched = np.setdiff1d(pred_labels, pred_matched)
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:103:                'matched_ious': matched_ious
+official_mitoem2/mitoem2/empanada/evaluation/evaluator.py:118:                'matched_ious': matched_ious
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:8:    matched_ious,
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:9:    iou_thr=0.5
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:14:        gt_matched: Array of object labels in ground truth that were matched
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:15:        at any IoU threshold.
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:17:        gt_unmatched: Array of object labels in ground truth that were
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:20:        pred_matched: Array of object labels in prediction that were matched
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:21:        at any IoU threshold
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:23:        pred_unmatched: Array of object labels in prediction that were
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:26:        matched_ious: Array of IoU scores for all pairs of matches between
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:29:        iou_threshold: Float. The minimum IoU score between instances
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:33:        F1: Float. The F1@iou_threshold score.
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:42:    # on the iou score
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:43:    tp = np.count_nonzero(matched_ious >= iou_thr)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:46:    failed_matches = np.count_nonzero(matched_ious < iou_thr)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:61:    matched_ious,
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:62:    iou_thr=0.5
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:67:        gt_matched: Array of object labels in ground truth that were matched
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:68:        at any IoU threshold.
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:70:        gt_unmatched: Array of object labels in ground truth that were
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:73:        pred_matched: Array of object labels in prediction that were matched
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:74:        at any IoU threshold
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:76:        pred_unmatched: Array of object labels in prediction that were
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:79:        matched_ious: Array of IoU scores for all pairs of matches between
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:82:        iou_threshold: Float. The minimum IoU score between instances
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:86:        ap: Float. The AP@iou_threshold score.
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:96:    # on the iou score
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:97:    tp = np.count_nonzero(matched_ious >= iou_thr)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:100:    failed_matches = np.count_nonzero(matched_ious < iou_thr)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:115:    matched_ious,
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:116:    iou_thr=0.5
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:121:        gt_matched: Array of object labels in ground truth that were matched
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:122:        at any IoU threshold.
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:124:        gt_unmatched: Array of object labels in ground truth that were
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:127:        pred_matched: Array of object labels in prediction that were matched
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:128:        at any IoU threshold
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:130:        pred_unmatched: Array of object labels in prediction that were
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:133:        matched_ious: Array of IoU scores for all pairs of matches between
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:136:        iou_threshold: Float. The minimum IoU score between instances
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:147:    # on the iou score
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:148:    tp = np.count_nonzero(matched_ious >= iou_thr)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:151:    fp += np.count_nonzero(matched_ious < iou_thr)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:164:    matched_ious,
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:165:    iou_thr=0.5
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:170:        gt_matched: Array of object labels in ground truth that were matched
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:171:        at any IoU threshold.
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:173:        gt_unmatched: Array of object labels in ground truth that were
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:176:        pred_matched: Array of object labels in prediction that were matched
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:177:        at any IoU threshold
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:179:        pred_unmatched: Array of object labels in prediction that were
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:182:        matched_ious: Array of IoU scores for all pairs of matches between
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:185:        iou_threshold: Float. The minimum IoU score between instances
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:196:    # on the iou score
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:197:    tp = np.count_nonzero(matched_ious >= iou_thr)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:200:    fn += np.count_nonzero(matched_ious < iou_thr)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:209:    return f1(**kwargs, iou_thr=0.5)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:212:    return f1(**kwargs, iou_thr=0.75)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:215:    return precision(**kwargs, iou_thr=0.5)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:218:    return precision(**kwargs, iou_thr=0.75)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:221:    return recall(**kwargs, iou_thr=0.5)
+official_mitoem2/mitoem2/empanada/evaluation/instance_metrics.py:224:    return recall(**kwargs, iou_thr=0.75)
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:8:    matched_ious
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:13:        gt_matched: Array of object labels in ground truth that were matched
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:14:        at any IoU threshold.
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:16:        gt_unmatched: Array of object labels in ground truth that were
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:19:        pred_matched: Array of object labels in prediction that were matched
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:20:        at any IoU threshold
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:22:        pred_unmatched: Array of object labels in prediction that were
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:25:        matched_ious: Array of IoU scores for all pairs of matches between
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:38:    # on the iou score
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:39:    tp_ious = matched_ious[matched_ious >= 0.5]
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:40:    tp = len(tp_ious)
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:43:    failed_matches = np.count_nonzero(matched_ious < 0.5)
+official_mitoem2/mitoem2/empanada/evaluation/panoptic_metrics.py:51:    sq = tp_ious.sum() / (tp + 1e-5)
+official_mitoem2/mitoem2/empanada/evaluation/semantic_metrics.py:2:from mitoem2.empanada.array_utils import rle_iou
+official_mitoem2/mitoem2/empanada/evaluation/semantic_metrics.py:4:def iou(
+official_mitoem2/mitoem2/empanada/evaluation/semantic_metrics.py:8:    r"""Calculates IoU between semantic run length encodings.
+official_mitoem2/mitoem2/empanada/evaluation/semantic_metrics.py:18:        IoU: Float. The intersection-over-union score.
+official_mitoem2/mitoem2/empanada/evaluation/semantic_metrics.py:26:    return rle_iou(gt_rle[:, 0], gt_rle[:, 1], pred_rle[:, 0], pred_rle[:, 1])
+official_mitoem2/mitoem2/empanada/inference/engines.py:97:        label_divisor=1000,
+official_mitoem2/mitoem2/empanada/inference/engines.py:99:        void_label=0,
+official_mitoem2/mitoem2/empanada/inference/engines.py:107:        self.label_divisor = label_divisor
+official_mitoem2/mitoem2/empanada/inference/engines.py:109:        self.void_label = void_label
+official_mitoem2/mitoem2/empanada/inference/engines.py:136:            self.label_divisor, self.stuff_area,
+official_mitoem2/mitoem2/empanada/inference/engines.py:137:            self.void_label, self.nms_threshold, self.nms_kernel
+official_mitoem2/mitoem2/empanada/inference/engines.py:149:        # infer labels and postprocess
+official_mitoem2/mitoem2/empanada/inference/engines.py:166:        label_divisor=1000,
+official_mitoem2/mitoem2/empanada/inference/engines.py:168:        void_label=0,
+official_mitoem2/mitoem2/empanada/inference/engines.py:176:            model=model, thing_list=thing_list, label_divisor=label_divisor,
+official_mitoem2/mitoem2/empanada/inference/engines.py:177:            stuff_area=stuff_area, void_label=void_label,
+official_mitoem2/mitoem2/empanada/inference/engines.py:208:        # infer labels and postprocess
+official_mitoem2/mitoem2/empanada/inference/engines.py:228:        label_divisor=1000,
+official_mitoem2/mitoem2/empanada/inference/engines.py:230:        void_label=0,
+official_mitoem2/mitoem2/empanada/inference/engines.py:240:            label_divisor=label_divisor, stuff_area=stuff_area, void_label=void_label,
+official_mitoem2/mitoem2/empanada/inference/engines.py:279:        # keep only label for instance classes
+official_mitoem2/mitoem2/empanada/inference/engines.py:288:            sem, instance_seg, self.label_divisor, self.thing_list,
+official_mitoem2/mitoem2/empanada/inference/engines.py:289:            self.stuff_area, self.void_label
+official_mitoem2/mitoem2/empanada/inference/engines.py:313:        # infer labels
+official_mitoem2/mitoem2/empanada/inference/engines.py:332:        label_divisor=1000,
+official_mitoem2/mitoem2/empanada/inference/engines.py:334:        void_label=0,
+official_mitoem2/mitoem2/empanada/inference/engines.py:345:            label_divisor=label_divisor, stuff_area=stuff_area, void_label=void_label,
+official_mitoem2/mitoem2/empanada/inference/engines.py:376:        # infer labels
+official_mitoem2/mitoem2/empanada/inference/engines.py:470:        # infer labels and postprocess
+official_mitoem2/mitoem2/empanada/inference/matcher.py:17:    # extract labels, boxes, and rle for a given class id
+official_mitoem2/mitoem2/empanada/inference/matcher.py:33:    iou_thr=0.5,
+official_mitoem2/mitoem2/empanada/inference/matcher.py:34:    return_iou=False,
+official_mitoem2/mitoem2/empanada/inference/matcher.py:46:        iou_thr: Minimum IoU to consider instances a match.
+official_mitoem2/mitoem2/empanada/inference/matcher.py:48:        return_iou: Whether to return intersection-over-union (IoU) scores between
+official_mitoem2/mitoem2/empanada/inference/matcher.py:55:        matched_labels: Tuple of Arrays. First array is matched instances in
+official_mitoem2/mitoem2/empanada/inference/matcher.py:58:        all_labels: Tuple of Arrays. First array is all instances in
+official_mitoem2/mitoem2/empanada/inference/matcher.py:61:        matched_ious: Array. IoU scores between all matched instances in
+official_mitoem2/mitoem2/empanada/inference/matcher.py:62:        matched_labels. Same length as matched_labels.
+official_mitoem2/mitoem2/empanada/inference/matcher.py:64:        iou_matrix: Array of (n, m) pairwise IoU scores between instances
+official_mitoem2/mitoem2/empanada/inference/matcher.py:65:        in target and match. Only returned in return_iou is True.
+official_mitoem2/mitoem2/empanada/inference/matcher.py:70:    # extract bounding boxes and labels for
+official_mitoem2/mitoem2/empanada/inference/matcher.py:74:    labels1 = np.array([rp.label for rp in rps])
+official_mitoem2/mitoem2/empanada/inference/matcher.py:78:    labels2 = np.array([rp.label for rp in rps])
+official_mitoem2/mitoem2/empanada/inference/matcher.py:80:    if len(labels1) == 0 or len(labels2) == 0:
+official_mitoem2/mitoem2/empanada/inference/matcher.py:83:            # no matches, only labels, no matrices
+official_mitoem2/mitoem2/empanada/inference/matcher.py:84:            return (empty, empty), (labels1, labels2), empty, empty
+official_mitoem2/mitoem2/empanada/inference/matcher.py:86:            return (empty, empty), (labels1, labels2), empty
+official_mitoem2/mitoem2/empanada/inference/matcher.py:88:    # create a placeholder for the instance iou matrix
+official_mitoem2/mitoem2/empanada/inference/matcher.py:89:    iou_matrix = np.zeros((len(labels1), len(labels2)), dtype=np.float32)
+official_mitoem2/mitoem2/empanada/inference/matcher.py:91:        ioa_matrix = np.zeros((len(labels1), len(labels2)), dtype=np.float32)
+official_mitoem2/mitoem2/empanada/inference/matcher.py:93:    # only compute mask iou for instances
+official_mitoem2/mitoem2/empanada/inference/matcher.py:96:    box_matches = np.array(box_iou(boxes1, boxes2).nonzero()).T
+official_mitoem2/mitoem2/empanada/inference/matcher.py:99:        l1 = labels1[r1]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:102:        l2 = labels2[r2]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:109:        iou = mask_iou(m1, m2)
+official_mitoem2/mitoem2/empanada/inference/matcher.py:110:        iou_matrix[r1, r2] = iou
+official_mitoem2/mitoem2/empanada/inference/matcher.py:115:    # returns tuple of indices and ious/ioas of instances
+official_mitoem2/mitoem2/empanada/inference/matcher.py:116:    match_rows, match_cols = linear_sum_assignment(iou_matrix, maximize=True)
+official_mitoem2/mitoem2/empanada/inference/matcher.py:118:    # filter out matches with iou less than thr
+official_mitoem2/mitoem2/empanada/inference/matcher.py:119:    if iou_thr is not None:
+official_mitoem2/mitoem2/empanada/inference/matcher.py:120:        iou_mask = iou_matrix[match_rows, match_cols] >= iou_thr
+official_mitoem2/mitoem2/empanada/inference/matcher.py:121:        match_rows = match_rows[iou_mask]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:122:        match_cols = match_cols[iou_mask]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:124:    matched_labels = (labels1[match_rows], labels2[match_cols])
+official_mitoem2/mitoem2/empanada/inference/matcher.py:125:    all_labels = [labels1, labels2]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:126:    matched_ious = iou_matrix[(match_rows, match_cols)]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:128:    output = (matched_labels, all_labels, matched_ious)
+official_mitoem2/mitoem2/empanada/inference/matcher.py:129:    if return_iou:
+official_mitoem2/mitoem2/empanada/inference/matcher.py:130:        output = output + (iou_matrix, )
+official_mitoem2/mitoem2/empanada/inference/matcher.py:139:    iou_thr=0.5,
+official_mitoem2/mitoem2/empanada/inference/matcher.py:140:    return_iou=False,
+official_mitoem2/mitoem2/empanada/inference/matcher.py:147:        instance 'labels' and values are a dictionary of ('box', 'starts', 'runs').
+official_mitoem2/mitoem2/empanada/inference/matcher.py:150:        instance 'labels' and values are a dictionary of ('box', 'starts', 'runs')
+official_mitoem2/mitoem2/empanada/inference/matcher.py:152:        iou_thr: Minimum IoU to consider instances a match.
+official_mitoem2/mitoem2/empanada/inference/matcher.py:154:        return_iou: Whether to return intersection-over-union (IoU) scores between
+official_mitoem2/mitoem2/empanada/inference/matcher.py:161:        matched_labels: Tuple of Arrays. First array is matched instances in
+official_mitoem2/mitoem2/empanada/inference/matcher.py:164:        all_labels: Tuple of Arrays. First array is all instances in
+official_mitoem2/mitoem2/empanada/inference/matcher.py:167:        matched_ious: Array. IoU scores between all matched instances in
+official_mitoem2/mitoem2/empanada/inference/matcher.py:168:        matched_labels. Same length as matched_labels.
+official_mitoem2/mitoem2/empanada/inference/matcher.py:170:        iou_matrix: Array of (n, m) pairwise IoU scores between instances
+official_mitoem2/mitoem2/empanada/inference/matcher.py:171:        in target and match. Only returned in return_iou is True.
+official_mitoem2/mitoem2/empanada/inference/matcher.py:176:    # screen matches by bounding box iou
+official_mitoem2/mitoem2/empanada/inference/matcher.py:177:    # extract bounding boxes and labels for
+official_mitoem2/mitoem2/empanada/inference/matcher.py:179:    target_labels, target_boxes, target_starts, target_runs =\
+official_mitoem2/mitoem2/empanada/inference/matcher.py:182:    match_labels, match_boxes, match_starts, match_runs =\
+official_mitoem2/mitoem2/empanada/inference/matcher.py:185:    if len(target_labels) == 0 or len(match_labels) == 0:
+official_mitoem2/mitoem2/empanada/inference/matcher.py:188:            # no matches, only labels, no matrices
+official_mitoem2/mitoem2/empanada/inference/matcher.py:189:            return (empty, empty), (target_labels, match_labels), empty, empty
+official_mitoem2/mitoem2/empanada/inference/matcher.py:191:            return (empty, empty), (target_labels, match_labels), empty
+official_mitoem2/mitoem2/empanada/inference/matcher.py:193:    # compute mask IoUs of all possible matches
+official_mitoem2/mitoem2/empanada/inference/matcher.py:194:    iou_matrix = np.zeros((len(target_boxes), len(match_boxes)), dtype='float')
+official_mitoem2/mitoem2/empanada/inference/matcher.py:199:    box_matches = np.array(box_iou(target_boxes, match_boxes).nonzero()).T
+official_mitoem2/mitoem2/empanada/inference/matcher.py:201:        iou_matrix[r1, r2] = rle_iou(
+official_mitoem2/mitoem2/empanada/inference/matcher.py:212:    # returns tuple of indices and ious/ioas of instances
+official_mitoem2/mitoem2/empanada/inference/matcher.py:213:    match_rows, match_cols = linear_sum_assignment(iou_matrix, maximize=True)
+official_mitoem2/mitoem2/empanada/inference/matcher.py:215:    # filter out matches with iou less than thr
+official_mitoem2/mitoem2/empanada/inference/matcher.py:216:    if iou_thr is not None:
+official_mitoem2/mitoem2/empanada/inference/matcher.py:217:        iou_mask = iou_matrix[match_rows, match_cols] >= iou_thr
+official_mitoem2/mitoem2/empanada/inference/matcher.py:218:        match_rows = match_rows[iou_mask]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:219:        match_cols = match_cols[iou_mask]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:221:    # convert from indices in matrix to instance labels
+official_mitoem2/mitoem2/empanada/inference/matcher.py:222:    matched_labels = (target_labels[match_rows], match_labels[match_cols])
+official_mitoem2/mitoem2/empanada/inference/matcher.py:223:    all_labels = [target_labels, match_labels]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:224:    matched_ious = iou_matrix[(match_rows, match_cols)]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:226:    output = (matched_labels, all_labels, matched_ious)
+official_mitoem2/mitoem2/empanada/inference/matcher.py:227:    if return_iou:
+official_mitoem2/mitoem2/empanada/inference/matcher.py:228:        output = output + (iou_matrix, )
+official_mitoem2/mitoem2/empanada/inference/matcher.py:242:        label_divisor: Integer. The label divisor used to postprocess
+official_mitoem2/mitoem2/empanada/inference/matcher.py:245:        merge_iou_thr: Minimum IoU to consider instances a match.
+official_mitoem2/mitoem2/empanada/inference/matcher.py:249:        assign_new: Whether to assign unmatched objects a new label in the
+official_mitoem2/mitoem2/empanada/inference/matcher.py:256:        label_divisor,
+official_mitoem2/mitoem2/empanada/inference/matcher.py:257:        merge_iou_thr=0.25,
+official_mitoem2/mitoem2/empanada/inference/matcher.py:263:        self.label_divisor = label_divisor
+official_mitoem2/mitoem2/empanada/inference/matcher.py:264:        self.merge_iou_thr = merge_iou_thr
+official_mitoem2/mitoem2/empanada/inference/matcher.py:267:        self.next_label = (class_id * label_divisor) + 1
+official_mitoem2/mitoem2/empanada/inference/matcher.py:272:        # only update the next label if target seg has an object
+official_mitoem2/mitoem2/empanada/inference/matcher.py:275:            self.next_label = max(objs) + 1
+official_mitoem2/mitoem2/empanada/inference/matcher.py:284:        # match instances and get iou and ioa matrices
+official_mitoem2/mitoem2/empanada/inference/matcher.py:285:        matched_labels, all_labels, matched_ious, ioa_matrix = rle_matcher(
+official_mitoem2/mitoem2/empanada/inference/matcher.py:286:            self.target_rle, match_instance_rle, self.merge_iou_thr, return_ioa=True
+official_mitoem2/mitoem2/empanada/inference/matcher.py:289:        # matched instance labels with target
+official_mitoem2/mitoem2/empanada/inference/matcher.py:290:        target_labels = all_labels[0]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:291:        match_labels = all_labels[1]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:292:        label_matches = {ml: tl for tl,ml in zip(matched_labels[0], matched_labels[1])}
+official_mitoem2/mitoem2/empanada/inference/matcher.py:296:            if ml in label_matches:
+official_mitoem2/mitoem2/empanada/inference/matcher.py:297:                # use label from target
+official_mitoem2/mitoem2/empanada/inference/matcher.py:298:                new_label = label_matches[ml]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:302:                assert ml == match_labels[i]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:306:                    new_label = target_labels[ioa_matrix[:, i].argmax()]
+official_mitoem2/mitoem2/empanada/inference/matcher.py:308:                    # assign instance to next available label and increment
+official_mitoem2/mitoem2/empanada/inference/matcher.py:309:                    new_label = self.next_label
+official_mitoem2/mitoem2/empanada/inference/matcher.py:310:                    self.next_label += 1
+official_mitoem2/mitoem2/empanada/inference/matcher.py:312:                    # keep the existing label
+official_mitoem2/mitoem2/empanada/inference/matcher.py:313:                    new_label = ml
+official_mitoem2/mitoem2/empanada/inference/matcher.py:315:            # add instance with new label
+official_mitoem2/mitoem2/empanada/inference/matcher.py:316:            if new_label not in matched_rles:
+official_mitoem2/mitoem2/empanada/inference/matcher.py:317:                matched_rles[new_label] = mattrs
+official_mitoem2/mitoem2/empanada/inference/matcher.py:319:                matched_rles[new_label] = merge_attrs(matched_rles[new_label], mattrs)
+official_mitoem2/mitoem2/empanada/inference/patterns.py:33:def create_matchers(thing_list, label_divisor, merge_iou_thr, merge_ioa_thr):
+official_mitoem2/mitoem2/empanada/inference/patterns.py:36:        RLEMatcher(thing_class, label_divisor, merge_iou_thr, merge_ioa_thr)
+official_mitoem2/mitoem2/empanada/inference/patterns.py:41:def create_axis_trackers(axes, class_labels, label_divisor, shape):
+official_mitoem2/mitoem2/empanada/inference/patterns.py:49:            InstanceTracker(class_id, label_divisor, shape, axis_name)
+official_mitoem2/mitoem2/empanada/inference/patterns.py:50:            for class_id in class_labels
+official_mitoem2/mitoem2/empanada/inference/patterns.py:57:    instances from the previous segmentation.
+official_mitoem2/mitoem2/empanada/inference/patterns.py:73:    labels,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:74:    label_divisor,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:94:                pan_seg, labels, label_divisor, thing_list, force_connected=True
+official_mitoem2/mitoem2/empanada/inference/patterns.py:110:    # set the matchers to not assign new labels
+official_mitoem2/mitoem2/empanada/inference/patterns.py:171:    cluster_iou_thr=0.75,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:178:    label_divisor = class_trackers[0].label_divisor
+official_mitoem2/mitoem2/empanada/inference/patterns.py:181:    consensus_tracker = InstanceTracker(class_id, label_divisor, shape, 'xy')
+official_mitoem2/mitoem2/empanada/inference/patterns.py:183:        class_trackers, pixel_vote_thr, cluster_iou_thr, bypass
+official_mitoem2/mitoem2/empanada/inference/patterns.py:196:    label_divisor = class_trackers[0].label_divisor
+official_mitoem2/mitoem2/empanada/inference/patterns.py:199:    consensus_tracker = InstanceTracker(class_id, label_divisor, shape, 'xy')
+official_mitoem2/mitoem2/empanada/inference/patterns.py:256:    label_divisor,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:259:    void_label=0
+official_mitoem2/mitoem2/empanada/inference/patterns.py:264:    # keep only label for instance classes
+official_mitoem2/mitoem2/empanada/inference/patterns.py:273:        sem, instance_seg, label_divisor, thing_list,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:274:        stuff_area, void_label
+official_mitoem2/mitoem2/empanada/inference/patterns.py:286:    labels,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:287:    label_divisor,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:290:    void_label=0
+official_mitoem2/mitoem2/empanada/inference/patterns.py:315:                median_sem, cells, label_divisor,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:316:                thing_list, stuff_area, void_label
+official_mitoem2/mitoem2/empanada/inference/patterns.py:324:            pan_seg, labels, label_divisor, thing_list, force_connected=True
+official_mitoem2/mitoem2/empanada/inference/patterns.py:336:            sem, cells, label_divisor,
+official_mitoem2/mitoem2/empanada/inference/patterns.py:337:            thing_list, stuff_area, void_label
+official_mitoem2/mitoem2/empanada/inference/patterns.py:342:            pan_seg, labels, label_divisor, thing_list, force_connected=True
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:8:2. Added chunking of instance labeling to avoid OOM errors
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:102:    prev = 1 # starting label for instance ids
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:109:        # add the instance ids relative to the previous label
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:145:    # generates a coordinate map, where each location is the coordinate of that loc
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:183:        sem_seg: A Tensor of shape (N, 1, H, W), predicted semantic label.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:209:    # keep only label for instance classes
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:227:    label_divisor: int,
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:230:    void_label: int
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:233:    segmentation label and class agnostic instance segmentation label.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:236:        sem_seg: A Tensor of shape (1, H, W), predicted semantic label.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:238:        ins_seg: A Tensor of shape (1, H, W), predicted instance label.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:240:        label_divisor: An Integer, used to convert panoptic id = semantic id * label_divisor + instance_id.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:246:        void_label: An Integer, indicates the region has no confident prediction.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:253:    pan_seg = torch.zeros_like(sem_seg) + void_label
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:281:        pan_seg[thing_mask] = class_id * label_divisor + new_ins_id
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:294:            pan_seg[stuff_mask] = class_id * label_divisor
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:304:    label_divisor: int,
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:306:    void_label: int,
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:313:        sem_seg: A Tensor of shape (N, 1, H, W), predicted semantic labels.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:323:        label_divisor: An Integer, used to convert panoptic id = semantic id * label_divisor + instance_id.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:327:        void_label: An Integer, indicates the region has no confident prediction.
+official_mitoem2/mitoem2/empanada/inference/postprocess.py:353:        sem, instance, label_divisor, thing_list, stuff_area, void_label
+official_mitoem2/mitoem2/empanada/inference/rle.py:18:def connected_components(seg):
+official_mitoem2/mitoem2/empanada/inference/rle.py:20:        seg = cc3d.connected_components(seg, connectivity=8, out_dtype=np.uint32)
+official_mitoem2/mitoem2/empanada/inference/rle.py:22:        seg = measure.label(seg)
+official_mitoem2/mitoem2/empanada/inference/rle.py:28:    labels,
+official_mitoem2/mitoem2/empanada/inference/rle.py:29:    label_divisor,
+official_mitoem2/mitoem2/empanada/inference/rle.py:38:        labels: List of integers. All labels from pan_seg to encode.
+official_mitoem2/mitoem2/empanada/inference/rle.py:40:        label_divisor: Integer. The label divisor used to postprocess
+official_mitoem2/mitoem2/empanada/inference/rle.py:43:        thing_list: List of integers. All class_id in labels that are
+official_mitoem2/mitoem2/empanada/inference/rle.py:50:        rle_seg: Nested dictionary. Top level keys are 'labels', values is
+official_mitoem2/mitoem2/empanada/inference/rle.py:58:    for label in labels:
+official_mitoem2/mitoem2/empanada/inference/rle.py:60:        min_id = label * label_divisor
+official_mitoem2/mitoem2/empanada/inference/rle.py:61:        max_id = min_id + label_divisor
+official_mitoem2/mitoem2/empanada/inference/rle.py:68:        # relabel connected components
+official_mitoem2/mitoem2/empanada/inference/rle.py:69:        if force_connected and label in thing_list:
+official_mitoem2/mitoem2/empanada/inference/rle.py:70:            instance_seg = connected_components(instance_seg)
+official_mitoem2/mitoem2/empanada/inference/rle.py:77:            # convert from label xy coords to rles
+official_mitoem2/mitoem2/empanada/inference/rle.py:81:            instance_attrs[rp.label] = {'box': rp.bbox, 'starts': starts, 'runs': runs}
+official_mitoem2/mitoem2/empanada/inference/rle.py:84:        rle_seg[label] = instance_attrs
+official_mitoem2/mitoem2/empanada/inference/rle.py:96:        Top level keys are 'labels', values is a dictionary. Keys in this
+official_mitoem2/mitoem2/empanada/inference/rle.py:128:        labels: Array of (n,). All labels in the instance_rle_seg.
+official_mitoem2/mitoem2/empanada/inference/rle.py:134:    # extract labels, boxes, and rle for a given class id
+official_mitoem2/mitoem2/empanada/inference/rle.py:135:    labels = []
+official_mitoem2/mitoem2/empanada/inference/rle.py:139:    for label,attrs in instance_rle_seg.items():
+official_mitoem2/mitoem2/empanada/inference/rle.py:140:        labels.append(int(label))
+official_mitoem2/mitoem2/empanada/inference/rle.py:150:    return np.array(labels), np.array(boxes), starts, runs
+official_mitoem2/mitoem2/empanada/inference/tile.py:145:        # loop over each class and all labels in the rle_seg
+official_mitoem2/mitoem2/empanada/inference/tile.py:146:        for class_id, labels in rle_seg.items():
+official_mitoem2/mitoem2/empanada/inference/tile.py:147:            for label, label_attrs in labels.items():
+official_mitoem2/mitoem2/empanada/inference/tile.py:149:                shifted_box = list(label_attrs['box'])
+official_mitoem2/mitoem2/empanada/inference/tile.py:154:                label_attrs['box'] = tuple(shifted_box)
+official_mitoem2/mitoem2/empanada/inference/tile.py:157:                starts = label_attrs['starts']
+official_mitoem2/mitoem2/empanada/inference/tile.py:164:                label_attrs['starts'] = np.ravel_multi_index(
+official_mitoem2/mitoem2/empanada/inference/tracker.py:44:        label_divisor=None,
+official_mitoem2/mitoem2/empanada/inference/tracker.py:50:        self.label_divisor = label_divisor
+official_mitoem2/mitoem2/empanada/inference/tracker.py:63:        assert self.label_divisor is not None
+official_mitoem2/mitoem2/empanada/inference/tracker.py:68:        for label,attrs in instance_rles.items():
+official_mitoem2/mitoem2/empanada/inference/tracker.py:91:            if label not in self.instances:
+official_mitoem2/mitoem2/empanada/inference/tracker.py:92:                self.instances[label] = {
+official_mitoem2/mitoem2/empanada/inference/tracker.py:97:                instance_dict = self.instances[label]
+official_mitoem2/mitoem2/empanada/inference/tracker.py:98:                self.instances[label]['box'] = merge_boxes(box, instance_dict['box'])
+official_mitoem2/mitoem2/empanada/inference/tracker.py:99:                self.instances[label]['starts'].append(starts)
+official_mitoem2/mitoem2/empanada/inference/tracker.py:100:                self.instances[label]['runs'].append(runs)
+official_mitoem2/mitoem2/empanada/inference/watershed.py:10:from skimage.measure import label
+official_mitoem2/mitoem2/empanada/inference/watershed.py:12:from skimage.segmentation import watershed
+official_mitoem2/mitoem2/empanada/inference/watershed.py:23:__all__ = ['bc_watershed']
+official_mitoem2/mitoem2/empanada/inference/watershed.py:25:def connected_components(seg):
+official_mitoem2/mitoem2/empanada/inference/watershed.py:27:        return cc3d.connected_components(seg, connectivity=26, out_dtype=np.uint32)
+official_mitoem2/mitoem2/empanada/inference/watershed.py:29:        return label(seg).astype(np.uint32)
+official_mitoem2/mitoem2/empanada/inference/watershed.py:53:def _mask_watershed_jit(mask, marker_locations, flat_neighborhood, output):
+official_mitoem2/mitoem2/empanada/inference/watershed.py:54:    r"""A simplified implementation of the watershed algorithm that assumes
+official_mitoem2/mitoem2/empanada/inference/watershed.py:55:    the watershed image is a binary labelmap.
+official_mitoem2/mitoem2/empanada/inference/watershed.py:60:        correspond to the watershed markers.
+official_mitoem2/mitoem2/empanada/inference/watershed.py:62:        output (np.ndarray): The watershed output array. Modified inplace.
+official_mitoem2/mitoem2/empanada/inference/watershed.py:89:def mask_watershed(mask, markers, connectivity=1):
+official_mitoem2/mitoem2/empanada/inference/watershed.py:90:    r"""A simplified implementation of the watershed algorithm that assumes
+official_mitoem2/mitoem2/empanada/inference/watershed.py:91:    the watershed image is a binary labelmap.
+official_mitoem2/mitoem2/empanada/inference/watershed.py:95:        marker (np.ndarray): Labelmap of seeds for watershed.
+official_mitoem2/mitoem2/empanada/inference/watershed.py:100:        watershed_seg (np.ndarray of marker.dtype): The segmentation after
+official_mitoem2/mitoem2/empanada/inference/watershed.py:101:        applying watershed.
+official_mitoem2/mitoem2/empanada/inference/watershed.py:120:    _mask_watershed_jit(
+official_mitoem2/mitoem2/empanada/inference/watershed.py:129:def bc_watershed(
+official_mitoem2/mitoem2/empanada/inference/watershed.py:136:    label_divisor=1000,
+official_mitoem2/mitoem2/empanada/inference/watershed.py:140:    instance masks via watershed segmentation algorithm.
+official_mitoem2/mitoem2/empanada/inference/watershed.py:149:        use_mask_wts (bool): whether to use mask watershed for memory and (and sometimes) speed.
+official_mitoem2/mitoem2/empanada/inference/watershed.py:159:    seed = connected_components(seed_map)

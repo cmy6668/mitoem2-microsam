@@ -1,0 +1,36 @@
+method: microsam
+mode: FT
+dataset:
+  id: macro
+  name: macro
+  root: /root/autodl-tmp/data/mitoem2/Dataset003_ME2-Macro
+model:
+  model_type: vit_b_em_organelles
+  checkpoint: null
+training:
+  n_epochs: 100
+  batch_size: 1
+  patch_size: 512
+  n_objects_per_batch: 10
+  train_instance_segmentation: true
+  iterations: 250000
+  learning_rate: 1.0e-05
+inference:
+  min_size: 500
+  tile_shape:
+  - 512
+  - 512
+  halo:
+  - 16
+  - 16
+  use_embeddings: false
+output:
+  model_dir: /root/autodl-tmp/mitoem2-microsam/checkpoints/microsam_macro_paper_ft
+  log_dir: /root/autodl-tmp/mitoem2-microsam/logs/microsam_macro_paper_ft
+logging:
+  level: INFO
+  use_wandb: false
+  wandb_project: mitoem2
+  log_dir: null
+eval: true
+test_after_training: true
